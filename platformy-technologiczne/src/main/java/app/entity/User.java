@@ -5,12 +5,9 @@ import java.util.Set;
 
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 
 @Getter
 @Setter
-@ToString
-
 public class User implements Comparable<User> {
 
     private int age;
@@ -77,6 +74,15 @@ public class User implements Comparable<User> {
 
     public Set<User> getFriends() {
         return friends;
+    }
+
+    @Override
+    public String toString() {
+        return "User{" +
+                "age=" + age +
+                ", username='" + username + '\'' +
+                ", name='" + name + '\'' +
+                ", surname='" + surname + '}';
     }
 
     @Override
