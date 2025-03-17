@@ -1,14 +1,13 @@
 package app;
 
 import app.entity.User;
+import app.utils.SortingByFriendsCount;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import java.util.*;
 import java.util.TreeSet;
 
 import static org.junit.jupiter.api.Assertions.*;
-
 
 /**
  * Unit test for simple App.
@@ -24,14 +23,14 @@ public class AppTest {
     private User user3;
 
     @BeforeEach
-    public void setup(){
-        user1 = new User(21, "Pasterzka", "Jakub", "Pastuszka");    // jestem git
-        user2 = new User(22, "Pablo", "Pawel", "Kurpiewski");       // wiem że masz 21
-        user3 = new User(20, "Qzmik", "Mikolaj", "Kuzmicz");        // wiem że masz 21
+    public void setup() {
+        user1 = new User(21, "Pasterzka", "Jakub", "Pastuszka"); // jestem git
+        user2 = new User(22, "Pablo", "Pawel", "Kurpiewski"); // wiem że masz 21
+        user3 = new User(20, "Qzmik", "Mikolaj", "Kuzmicz"); // wiem że masz 21
     }
 
     @Test
-    public void testUserCreation(){
+    public void testUserCreation() {
         assertNotNull(user1);
         assertEquals("Pasterzka", user1.getUsername());
         assertEquals("Jakub", user1.getName());
@@ -40,7 +39,7 @@ public class AppTest {
     }
 
     @Test
-    public void testAddFriend(){
+    public void testAddFriend() {
         user1.addFriend(user2);
         assertTrue(user1.getFriends().contains(user2));
     }
@@ -65,34 +64,26 @@ public class AppTest {
         users.add(user1);
         users.add(user2);
         users.add(user3);
-
         assertEquals("Pablo", users.first().getUsername());
         assertEquals("Qzmik", users.last().getUsername());
     }
 
     @Test
     public void testAlternativeSorting() {
-        TreeSet<User> users = new TreeSet<>(new AgeComparator());
+        TreeSet<User> users = new TreeSet<>(new SortingByFriendsCount());
+        user1.addFriend(user2);
+        user1.addFriend(user3);
+        user2.addFriend(user1);
         users.add(user1);
         users.add(user2);
         users.add(user3);
 
         assertEquals(user3, users.first());
-        assertEquals(user2, users.last());
+        assertEquals(user1, users.last());
     }
-
 
     @Test
     public void shouldAnswerWithTrue() {
         assertTrue(true);
     }
-
-    static class AgeComparator implements Comparator<User> {
-        @Override
-        public int compare(User u1, User u2) {
-            return Integer.compare(u1.getAge(), u2.getAge());
-        }
-    }
 }
-
-

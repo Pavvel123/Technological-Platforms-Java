@@ -1,8 +1,8 @@
 package app;
 
 import app.entity.User;
+import app.utils.SortingByFriendsCount;
 
-import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.TreeSet;
@@ -24,7 +24,7 @@ public class testUser {
                 users = new TreeSet<>();
                 break;
             case "alternatywny":
-                users = new TreeSet<>(new AgeComparator());
+                users = new TreeSet<>(new SortingByFriendsCount());
                 break;
             default:
                 System.out.println("Nieznany tryb sortowania: " + args[0]);
@@ -40,14 +40,6 @@ public class testUser {
         System.out.println("Lista użytkowników:");
         for (User user : users) {
             System.out.println(user);
-        }
-    }
-
-    // Komparator do sortowania po wieku
-    static class AgeComparator implements Comparator<User> {
-        @Override
-        public int compare(User u1, User u2) {
-            return Integer.compare(u1.getAge(), u2.getAge());
         }
     }
 }
