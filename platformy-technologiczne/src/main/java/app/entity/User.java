@@ -86,15 +86,6 @@ public class User implements Comparable<User> {
     }
 
     @Override
-    public String toString() {
-        return "User{" +
-                "age=" + age +
-                ", username='" + username + '\'' +
-                ", name='" + name + '\'' +
-                ", surname='" + surname + '}';
-    }
-
-    @Override
     public boolean equals(Object object) {
         if (object == null || !(object instanceof User)) {
             return false;
