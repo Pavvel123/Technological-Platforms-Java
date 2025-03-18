@@ -45,6 +45,17 @@ public class User implements Comparable<User> {
                 ", surname='" + surname + '}';
     }
 
+    public void printUserTree(String prefix, boolean isTail) {
+        System.out.println(prefix + (isTail ? "└── " : "├── ") + this);
+
+        int count = 0;
+        for (User friend : friends) {
+            boolean isLast = (count == friends.size() - 1);
+            friend.printUserTree(prefix + (isTail ? "    " : "│   "), isLast);
+            count++;
+        }
+    }
+
     @Override
     public boolean equals(Object object) {
         if (object == null || !(object instanceof User)) {
