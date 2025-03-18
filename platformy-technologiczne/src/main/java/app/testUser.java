@@ -3,11 +3,18 @@ package app;
 import app.entity.User;
 import app.utils.SortingByFriendsCount;
 
-import java.util.HashSet;
-import java.util.Set;
-import java.util.TreeSet;
+import java.util.*;
 
 public class testUser {
+
+    private static void generateStatistics(Map<User, Integer> statistics, Set<User> users)
+    {
+        for (User user : users)
+        {
+            statistics.put(user, user.countAllSubElements());
+        }
+    }
+
     public static void main(String[] args) {
         if (args.length != 1) {
             System.out.println("Podaj sposób sortowania: brak, naturalny, alternatywny");
@@ -15,16 +22,20 @@ public class testUser {
         }
 
         Set<User> users;
+        Map<User, Integer> statistics;
 
         switch (args[0].toLowerCase()) {
             case "brak":
                 users = new HashSet<>();
+                statistics = new HashMap<>();
                 break;
             case "naturalny":
                 users = new TreeSet<>();
+                statistics = new TreeMap<>();
                 break;
             case "alternatywny":
                 users = new TreeSet<>(new SortingByFriendsCount());
+                statistics = new TreeMap<>(new SortingByFriendsCount());
                 break;
             default:
                 System.out.println("Nieznany tryb sortowania: " + args[0]);
@@ -50,10 +61,19 @@ public class testUser {
         users.add(user3);
         users.add(user4);
 
-        // Wypisujemy użytkowników
-        System.out.println("Lista użytkowników:");
-        for (User user : users) {
-            System.out.println(user);
+
+        // Wypisywanie drzewa użytkowników
+        System.out.println("Drzewo uzytkownikow:");
+        for (User user : users){
+            user.printUserTree("", true);
+        }
+
+        // generating statistics: number of elements (users) in all subsets
+        generateStatistics(statistics, users);
+        System.out.println("\nStatistics:");
+        for (Map.Entry<User, Integer> entry : statistics.entrySet())
+        {
+            System.out.println(entry.getKey() + " = " + entry.getValue());
         }
     }
 }

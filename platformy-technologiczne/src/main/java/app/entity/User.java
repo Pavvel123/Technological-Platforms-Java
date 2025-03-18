@@ -1,8 +1,8 @@
 package app.entity;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 
+import app.utils.SortingByFriendsCount;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -88,5 +88,15 @@ public class User implements Comparable<User> {
         else if (this.age == otherUser.age)
             return 0;
         return -1;
+    }
+
+    public int countAllSubElements()
+    {
+        int count = friends.size();
+        for (User friend : friends)
+        {
+            count += friend.countAllSubElements();
+        }
+        return count;
     }
 }
