@@ -31,10 +31,24 @@ public class testUser {
                 return;
         }
 
+        User user1 = new User(21, "Pasterzka", "Jakub", "Pastuszka");
+        User user2 = new User(22, "Pablo", "Pawel", "Kurpiewski");
+        User user3 = new User(20, "Qzmik", "Mikolaj", "Kuzmicz");
+        User user4 = new User(28, "user4", "Bob", "Brown");
+
+        user1.addFriend(user2);
+        user1.addFriend(user3);
+        user1.addFriend(user4);
+        user2.addFriend(user3);
+        user2.addFriend(user4);
+        user3.addFriend(user4);
+
+
         // Dodajemy testowych użytkowników
-        users.add(new User(21, "Pasterzka", "Jakub", "Pastuszka"));
-        users.add(new User(22, "Pablo", "Pawel", "Kurpiewski"));
-        users.add(new User(20, "Qzmik", "Mikolaj", "Kuzmicz"));
+        users.add(user1);
+        users.add(user2);
+        users.add(user3);
+        users.add(user4);
 
         // Wypisujemy użytkowników
         System.out.println("Lista użytkowników:");
