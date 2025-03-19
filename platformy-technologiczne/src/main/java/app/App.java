@@ -1,6 +1,5 @@
 package app;
 
-import app.entity.User;
 
 import java.util.HashSet;
 import java.util.Set;
