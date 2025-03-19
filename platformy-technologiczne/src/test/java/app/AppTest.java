@@ -1,7 +1,5 @@
 package app;
 
-import app.entity.User;
-import app.utils.SortingByFriendsCount;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
