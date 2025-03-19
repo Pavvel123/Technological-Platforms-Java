@@ -1,6 +1,7 @@
 package app;
 
 import app.entity.Employee;
+import app.sets.TestSetEmployee;
 import app.utils.AlternativeEmployeeSort;
 
 import java.util.*;
@@ -21,18 +22,20 @@ public class TestEmployee {
 
         Set<Employee> subordinates;
         Map<Employee, Integer> statistics;
+        TestSetEmployee testSet = new TestSetEmployee();
+
 
         switch (str1) {
             case "brak":
-                subordinates = new HashSet<>();
+                subordinates = testSet.getEmployeesHashSet();
                 statistics = new HashMap<>();
                 break;
             case "naturalny":
-                subordinates = new TreeSet<>();
+                subordinates = testSet.getEmployeesTreeSet(null);
                 statistics = new TreeMap<>();
                 break;
             case "alternatywny":
-                subordinates = new TreeSet<>(new AlternativeEmployeeSort());
+                subordinates = testSet.getEmployeesTreeSet(new AlternativeEmployeeSort());
                 statistics = new TreeMap<>(new AlternativeEmployeeSort());
                 break;
             default:
@@ -40,24 +43,7 @@ public class TestEmployee {
                 return;
         }
 
-        Employee Employee1 = new Employee("Jakub", "Pastuszka", 10, 100, "Boss");
-        Employee Employee2 = new Employee("Paweł", "Kurpiewski", 8, 200, "Cleaner");
-        Employee Employee3 = new Employee("Mikołaj", "Kuźmicz", 100, 1000, "CEO");
-        Employee Employee4 = new Employee("Filip", "Pudlak", 0, 1, "Lecturer");
 
-        Employee1.addSubordinate(Employee2);
-        Employee1.addSubordinate(Employee3);
-        Employee1.addSubordinate(Employee4);
-        Employee2.addSubordinate(Employee3);
-        Employee2.addSubordinate(Employee4);
-        Employee3.addSubordinate(Employee4);
-
-
-        // Dodajemy testowych użytkowników
-        subordinates.add(Employee1);
-        subordinates.add(Employee2);
-        subordinates.add(Employee3);
-        subordinates.add(Employee4);
 
 
         // Wypisywanie drzewa użytkowników

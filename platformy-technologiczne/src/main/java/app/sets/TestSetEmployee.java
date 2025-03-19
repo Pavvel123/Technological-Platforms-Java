@@ -42,7 +42,7 @@ public class TestSetEmployee
         set.add(emp10);
         return set;
     }
-    public TreeSet<Employee> getEmployeesTreeSet()
+    public TreeSet<Employee> getEmployeesTreeSet(Comparator<Employee> comparator)
     {
         emp8.addSubordinate(emp1); 
         emp8.addSubordinate(emp9); 
@@ -54,7 +54,7 @@ public class TestSetEmployee
         emp3.addSubordinate(emp7); 
         emp6.addSubordinate(emp10); 
         emp7.addSubordinate(emp10); 
-        TreeSet<Employee> set = new TreeSet<Employee>();
+        TreeSet<Employee> set = new TreeSet<Employee>(comparator);
         set.add(emp1);
         set.add(emp2);
         set.add(emp3);
