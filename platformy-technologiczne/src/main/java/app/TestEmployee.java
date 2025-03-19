@@ -16,15 +16,13 @@ public class TestEmployee {
     }
 
     public static void main(String[] args) {
-        if (args.length != 1) {
-            System.out.println("Podaj sposób sortowania: brak, naturalny, alternatywny");
-            return;
-        }
+        Scanner scn = new Scanner(System.in);
+        String str1 = scn.next();
 
         Set<Employee> subordinates;
         Map<Employee, Integer> statistics;
 
-        switch (args[0].toLowerCase()) {
+        switch (str1) {
             case "brak":
                 subordinates = new HashSet<>();
                 statistics = new HashMap<>();
