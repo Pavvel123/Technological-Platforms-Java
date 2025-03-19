@@ -2,7 +2,7 @@ package app.utils;
 
 import java.util.Comparator;
 
-import app.entity.User;
+import app.entity.Employee;
 
 /* 
 sortująca alternatywka tekst górny
@@ -54,8 +54,23 @@ sortująca alternatywka tekst górny
 ⠀⣿⠋⠁⠈⢳⡄⠀⠀⣙⣼⣿⢿⡁⠀⠀⢧⠀⠀⣠⠶⠻⡄⠀⠀⠀⠀⣰⠟⢧⠀⠀⠀⠀⠀⡴⠋⠀⢳⡀⠀⠀⠀⢀⡼⣇⠀⠀⠀⢀⡼⢯⣾⡃⠀⣨⣿⠋⠀⠀⠀⠘⠀⠀⢼
 ⠀⣿⠀⠀⠀⠀⢹⡶⠞⣹⣿⠃⠀⢳⡀⠀⠈⣧⡾⠉⠀⠀⠹⣄⠀⢠⡞⠁⠀⠈⢷⡀⠀⣠⠞⠁⠀⠀⠀⢳⡀⠀⡴⠋⠀⠸⡆⢀⡴⠋⢀⣼⣏⢿⡏⠁⠘⡆⠀⠀⢀⠄⠊⠄⢸
  */
-public class SortingByFriendsCount implements Comparator<User> {
-  public int compare(User left, User right) {
-    return left.getFriends().size() - right.getFriends().size();
+public class AlternativeEmployeeSort implements Comparator<Employee> {
+  public int compare(Employee left, Employee right) {
+    if (left.getPosition().compareTo(right.getPosition()) != 0) {
+      return left.getPosition().compareTo(right.getPosition());
+    }
+    if (left.getInternship() - right.getInternship()  != 0)
+      return left.getInternship() - right.getInternship();
+    if (left.getSurname().compareTo(right.getSurname()) != 0) {
+      return left.getSurname().compareTo(right.getSurname());
+    }
+    if (left.getName().compareTo(right.getName()) != 0) {
+      return left.getName().compareTo(right.getName());
+    }
+    if (left.getSalary() - right.getSalary() > 0)
+      return 1;
+    if (left.getSalary() - right.getSalary() < 0)
+      return -1;
+    return 0;
   }
 }
