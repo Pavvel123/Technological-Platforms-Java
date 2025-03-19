@@ -1,4 +1,8 @@
+package app.sets;
+
+import java.util.*;
 import app.entity.Employee;
+
 public class TestSetEmployee
 {
     Employee emp1 = new Employee("John", "Doe", 3, 50000.0, "Manager");
@@ -11,21 +15,20 @@ public class TestSetEmployee
     Employee emp8 = new Employee("Sophia", "Wilson", 6, 62000.0, "Manager");
     Employee emp9 = new Employee("Daniel", "Moore", 7, 65000.0, "Designer");
     Employee emp10 = new Employee("Olivia", "Taylor", 3, 47000.0, "Developer");
-
-    // Adding subordinates
-    emp8.subordinates.add(emp1); // Sophia Wilson manages John Doe
-    emp8.subordinates.add(emp9); // Sophia Wilson manages Daniel Moore
-    emp1.subordinates.add(emp2); // John Doe manages Jane Smith
-    emp1.subordinates.add(emp3); // John Doe manages Emily Davis
-    emp1.subordinates.add(emp5); // John Doe manages David Brown
-    emp2.subordinates.add(emp4); // Jane Smith manages Michael Johnson
-    emp3.subordinates.add(emp6); // Emily Davis manages Sarah Williams
-    emp3.subordinates.add(emp7); // Emily Davis manages James Miller
-    emp6.subordinates.add(emp10); // Sarah Williams manages Olivia Taylor
-    emp7.subordinates.add(emp10); // James Miller manages Olivia Taylor
+    
 
     public HashSet<Employee> getEmployeesHashSet()
     {
+        emp8.addSubordinate(emp1); 
+        emp8.addSubordinate(emp9); 
+        emp1.addSubordinate(emp2); 
+        emp1.addSubordinate(emp3);
+        emp1.addSubordinate(emp5); 
+        emp2.addSubordinate(emp4);
+        emp3.addSubordinate(emp6); 
+        emp3.addSubordinate(emp7); 
+        emp6.addSubordinate(emp10); 
+        emp7.addSubordinate(emp10); 
         HashSet<Employee> set = new HashSet<Employee>();
         set.add(emp1);
         set.add(emp2);
@@ -41,6 +44,16 @@ public class TestSetEmployee
     }
     public TreeSet<Employee> getEmployeesTreeSet()
     {
+        emp8.addSubordinate(emp1); 
+        emp8.addSubordinate(emp9); 
+        emp1.addSubordinate(emp2); 
+        emp1.addSubordinate(emp3);
+        emp1.addSubordinate(emp5); 
+        emp2.addSubordinate(emp4);
+        emp3.addSubordinate(emp6); 
+        emp3.addSubordinate(emp7); 
+        emp6.addSubordinate(emp10); 
+        emp7.addSubordinate(emp10); 
         TreeSet<Employee> set = new TreeSet<Employee>();
         set.add(emp1);
         set.add(emp2);
