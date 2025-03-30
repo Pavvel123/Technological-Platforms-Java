@@ -1,0 +1,46 @@
+package app.entity;
+
+import app.runnable.EmployeeTaskRunnable;
+
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+// it works intelij is broken xd
+import java.util.concurrent.TimeUnit;
+
+public class Company {
+    private Set<Employee> employees = ConcurrentHashMap.newKeySet();
+
+    public void generateEmployees(int count, int threadsNumber){
+        //Create threads
+        ExecutorService executor = Executors.newFixedThreadPool(threadsNumber);
+
+        // Thread pool calculation
+        int baseCount = count / threadsNumber;
+        int reamingCount = count % threadsNumber;
+
+        // Assigning task pool to threads
+        for (int i = 0; i < threadsNumber; i++) {
+            int taskCount = baseCount;
+            if (i == threadsNumber-1){
+                taskCount+= reamingCount;
+            }
+            executor.execute(new EmployeeTaskRunnable(employees, taskCount));
+        }
+
+        executor.shutdown();
+
+        // Wait to stop threads
+        try {
+            executor.awaitTermination(60000L, java.util.concurrent.TimeUnit.MILLISECONDS);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public int getEmployeeCount() {
+        return employees.size();
+    }
+
+}
