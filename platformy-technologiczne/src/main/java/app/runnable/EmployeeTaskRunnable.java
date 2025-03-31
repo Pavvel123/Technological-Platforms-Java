@@ -3,25 +3,27 @@ package app.runnable;
 import app.entity.Employee;
 import app.generators.EmployeeGenerator;
 
-import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class EmployeeTaskRunnable implements Runnable{
-    private Set<Employee> employees;
+    private ConcurrentHashMap<Employee, String> employees;
     private int taskCount;
+    private int start;
 
-    public EmployeeTaskRunnable(Set<Employee> employees, int taskCount) {
+    public EmployeeTaskRunnable(ConcurrentHashMap<Employee, String> employees, int taskCount, int start) {
         this.employees = employees;
         this.taskCount = taskCount;
+        this.start = start;
     }
 
     @Override
-    public  void run(){
-        try{
+    public void run() {
+        try {
             for (int i = 0; i < taskCount; i++) {
                 Employee employee = EmployeeGenerator.generateEmployee();
-                employees.add(employee);
+                employees.putIfAbsent(employee, "Person "+start);
             }
-        }catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }

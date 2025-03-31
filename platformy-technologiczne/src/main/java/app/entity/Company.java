@@ -10,7 +10,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 public class Company {
-    private Set<Employee> employees = ConcurrentHashMap.newKeySet();
+    private ConcurrentHashMap<Employee, String> employees = new ConcurrentHashMap<>();
 
     public void generateEmployees(int count, int threadsNumber){
         //Create threads
@@ -19,14 +19,16 @@ public class Company {
         // Thread pool calculation
         int baseCount = count / threadsNumber;
         int reamingCount = count % threadsNumber;
+        int start;
 
         // Assigning task pool to threads
         for (int i = 0; i < threadsNumber; i++) {
             int taskCount = baseCount;
+            start= baseCount*i;
             if (i == threadsNumber-1){
                 taskCount+= reamingCount;
             }
-            executor.execute(new EmployeeTaskRunnable(employees, taskCount));
+            executor.execute(new EmployeeTaskRunnable(employees, taskCount, start));
         }
 
         executor.shutdown();
