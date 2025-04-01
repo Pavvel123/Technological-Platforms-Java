@@ -1,19 +1,18 @@
 package app.entity;
 
 import app.runnable.EmployeeTaskRunnable;
+import lombok.Getter;
 
-import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-// it works intelij is broken xd
-import java.util.concurrent.TimeUnit;
 
+@Getter
 public class Company {
     private ConcurrentHashMap<Employee, String> employees = new ConcurrentHashMap<>();
 
-    public void generateEmployees(int count, int threadsNumber){
-        //Create threads
+    public void generateEmployees(int count, int threadsNumber) {
+        // Create threads
         ExecutorService executor = Executors.newFixedThreadPool(threadsNumber);
 
         // Thread pool calculation
@@ -24,13 +23,12 @@ public class Company {
         // Assigning task pool to threads
         for (int i = 0; i < threadsNumber; i++) {
             int taskCount = baseCount;
-            start= baseCount*i;
-            if (i == threadsNumber-1){
-                taskCount+= reamingCount;
+            start = baseCount * i;
+            if (i == threadsNumber - 1) {
+                taskCount += reamingCount;
             }
             executor.execute(new EmployeeTaskRunnable(employees, taskCount, start));
         }
-
         executor.shutdown();
 
         // Wait to stop threads
