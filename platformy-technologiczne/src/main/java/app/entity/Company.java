@@ -21,6 +21,7 @@ public class Company {
         int start;
 
         // Assigning task pool to threads
+        long startTime = System.nanoTime();
         for (int i = 0; i < threadsNumber; i++) {
             int taskCount = baseCount;
             start = baseCount * i;
@@ -33,10 +34,13 @@ public class Company {
 
         // Wait to stop threads
         try {
-            executor.awaitTermination(60000L, java.util.concurrent.TimeUnit.MILLISECONDS);
+            executor.awaitTermination(60_000_000L, java.util.concurrent.TimeUnit.MILLISECONDS);
         } catch (InterruptedException e) {
             e.printStackTrace();
         }
+        long endTime = System.nanoTime();
+        long duration = endTime - startTime; // Duration in nanoseconds
+        // return duration / 1_000_000_000.0; // Duration in nanoseconds
     }
 
     public int getEmployeeCount() {
