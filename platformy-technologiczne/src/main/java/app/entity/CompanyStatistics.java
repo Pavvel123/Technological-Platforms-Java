@@ -40,6 +40,7 @@ public class CompanyStatistics {
             wages.add(employee.getSalary());
         });
 
+        long startTime = System.nanoTime();
         executor.execute(new CompanyMeanRunnable(interships, meanInternship));
         executor.execute(new CompanyMeanRunnable(wages, meanWage));
         executor.execute(new CompanyMedianRunnable(interships, medianInternship));
@@ -61,6 +62,9 @@ public class CompanyStatistics {
             // Preserve interrupt status
             Thread.currentThread().interrupt();
         }
+        long endTime = System.nanoTime();
+        long duration = endTime - startTime; // Duration in nanoseconds
+        // return duration / 1_000_000_000.0; // Duration in seconds
     }
 
 }

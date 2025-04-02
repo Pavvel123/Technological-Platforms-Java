@@ -21,6 +21,7 @@ public class Company {
         int start;
 
         // Assigning task pool to threads
+        long startTime = System.nanoTime();
         for (int i = 0; i < threadsNumber; i++) {
             int taskCount = baseCount;
             start = baseCount * i;
