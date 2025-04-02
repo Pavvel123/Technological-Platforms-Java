@@ -6,7 +6,7 @@ import app.entity.CompanyStatistics;
 public class TestCompany {
     public static void main(String[] args) {
         Company company = new Company();
-        company.generateEmployees(1000000, 4);
+        company.generateEmployees(10000000, 8);
         System.out.println("Total employees: " + company.getEmployeeCount());
         CompanyStatistics companyStatistics = new CompanyStatistics(company);
         companyStatistics.generateStatistics(4);
