@@ -6,6 +6,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "GenerateChart",
+      "request": "launch",
+      "mainClass": "app.GenerateChart",
+      "projectName": "platformy-technologiczne"
+    },
+    {
+      "type": "java",
       "name": "Current File",
       "request": "launch",
       "mainClass": "${file}"
