@@ -49,10 +49,10 @@ public class CompanyStatistics {
 
         try {
             // Wait a while for existing tasks to terminate
-            if (!executor.awaitTermination(6000L, java.util.concurrent.TimeUnit.MILLISECONDS)) {
+            if (!executor.awaitTermination(60000L, java.util.concurrent.TimeUnit.MILLISECONDS)) {
                 executor.shutdownNow(); // Cancel currently executing tasks
                 // Wait a while for tasks to respond to being cancelled
-                if (!executor.awaitTermination(6000L, java.util.concurrent.TimeUnit.MILLISECONDS))
+                if (!executor.awaitTermination(60000L, java.util.concurrent.TimeUnit.MILLISECONDS))
                     System.err.println("Pool did not terminate");
             }
         } catch (InterruptedException ie) {
