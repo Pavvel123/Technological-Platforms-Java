@@ -61,6 +61,12 @@
       <version>1.18.36</version>
       <scope>provided</scope>
     </dependency>
+  
+    <dependency>
+      <groupId>org.apache.tika</groupId>
+      <artifactId>tika-core</artifactId>
+      <version>1.22</version>
+    </dependency>
   </dependencies>
 
   <build>

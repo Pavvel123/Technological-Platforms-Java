@@ -31,6 +31,13 @@
       "mainClass": "app.TestCompany",
       "projectName": "platformy-technologiczne",
       "vmArgs": "-Xms8g -Xmx10g"
-    }
+    },
+    {
+      "type": "java",
+      "name": "TestEmployee",
+      "request": "launch",
+      "mainClass": "app.TestEmployee",
+      "projectName": "platformy-technologiczne"
+    },
   ]
 }
