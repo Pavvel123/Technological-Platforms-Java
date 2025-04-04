@@ -3,21 +3,37 @@ package app.server;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-import app.runnable.ClientHandler;
+public class Server implements Runnable{
+    private static int PORT = 1234;
+    private ServerSocket server;
+    private boolean done;
+    private ExecutorService pool;
+    private static List<ClientHandler> clients = new CopyOnWriteArrayList<>();
 
-public class Server {
-    private static int PORT = 12345;
+    public Server(){
+        done = false;
+    }
 
+    @Override
+    public void run(){
+        try {
+            server = new ServerSocket(PORT);
+            pool = Executors.newCachedThreadPool();
+            
+            log("Serwer nasłuchuje na porcie " + PORT);
 
-    public static void main(String[] args) {
+            while (!done) {
+                Socket clientSocket = server.accept();
+                log("Nowe połączenie: " + clientSocket.getInetAddress());
 
-        try (ServerSocket serverSocket = new ServerSocket(PORT)){
-
-            System.out.println("Serwer looking on port " + PORT);
-            while (true) {
-                Socket clienSocket = serverSocket.accept();
-                new Thread(new ClientHandler(clienSocket)).start();
+                ClientHandler handler = new ClientHandler(clientSocket, this);
+                clients.add(handler);
+                pool.execute(handler);
             }
 
         }catch (IOException e) {
@@ -26,4 +42,31 @@ public class Server {
 
         }
     }
+
+    public void shutDown(){
+        try{
+            done = true;
+            if (!server.isClosed()){
+                server.close();
+            }
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+        
+    }
+
+    public static void main(String[] args) {
+        Server server = new Server();
+        server.run();
+        System.out.println("dziala");
+    }
+
+    private void log(String msg) {
+        System.out.println("[" + java.time.LocalTime.now().withNano(0) + "] " + msg);
+    }
+
+    public List<ClientHandler> getClients() {
+        return clients;
+    }
+
 }
