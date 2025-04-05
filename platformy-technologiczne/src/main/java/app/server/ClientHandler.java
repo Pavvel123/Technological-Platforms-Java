@@ -8,9 +8,12 @@ import java.net.Socket;
 
 public class ClientHandler implements Runnable{
 
+    // Client Socket
     private Socket clientSocket;
+    // Input and Output data
     private BufferedReader in;
     private PrintWriter out;
+    // References to the server
     private Server server;
 
 
@@ -23,14 +26,18 @@ public class ClientHandler implements Runnable{
     public void run(){
 
         try{
-
+            // Creating Input and Output
             out = new PrintWriter(clientSocket.getOutputStream(), true);
             in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
 
             String input;
+            // Sending meesages
             while ((input = in.readLine()) != null) {
+                // Sending Masseage
                 String message = getTimestamp() + " Klient [" + clientSocket.getInetAddress() + "]: " + input;
+                // Getting it on server
                 System.out.println(message);
+                // Sending to all users
                 broadcast(message);
             }
 
@@ -50,6 +57,8 @@ public class ClientHandler implements Runnable{
         return "[" + java.time.LocalTime.now().withNano(0) + "]";
     }
 
+
+    // Function sending meesage to all clients
     private void broadcast(String message) {
         for (ClientHandler client : server.getClients()) {
             if (client != this) {
