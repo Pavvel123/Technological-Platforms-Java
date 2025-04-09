@@ -14,7 +14,7 @@ import javax.print.DocFlavor.STRING;
 
 import org.javatuples.Pair;
 
-public class Server implements Runnable{
+public class Server implements Runnable {
     // Server Port
     private static int PORT = 1234;
     // Server socet
@@ -27,10 +27,10 @@ public class Server implements Runnable{
     private static List<ClientHandler> clients = new CopyOnWriteArrayList<>();
 
     // List of task
-    
-    private Queue<Pair<Integer,Integer>> taskList = new LinkedList<>();;
 
-    public Server(){
+    private Queue<Pair<Integer, Integer>> taskList = new LinkedList<>();;
+
+    public Server() {
         done = false;
     }
 
@@ -86,18 +86,18 @@ public class Server implements Runnable{
         return clients;
     }
 
-    public void addTask(int numberTOGenerate, int taskToAdd){
+    public void addTask(int numberTOGenerate, int taskToAdd) {
         Pair<Integer, Integer> toAdd = new Pair<Integer, Integer>(numberTOGenerate, taskToAdd);
         taskList.add(toAdd);
     }
 
-    public Pair<Integer,Integer> popTask(){
+    public Pair<Integer, Integer> popTask() {
         return taskList.poll();
     }
 
     public static void main(String[] args) {
         Server server = new Server();
-        server.addTask(100, 1);
+        server.addTask(1, 100);
 
         // CTRLC + C exiting from program
         Runtime.getRuntime().addShutdownHook(new Thread(server::shutDown));

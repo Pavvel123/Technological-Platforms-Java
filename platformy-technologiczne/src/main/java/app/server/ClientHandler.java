@@ -8,7 +8,7 @@ import java.net.Socket;
 
 import org.javatuples.Pair;
 
-public class ClientHandler implements Runnable{
+public class ClientHandler implements Runnable {
 
     // Client Socket
     private Socket clientSocket;
@@ -30,17 +30,23 @@ public class ClientHandler implements Runnable{
             // Creating Input and Output
             out = new PrintWriter(clientSocket.getOutputStream(), true);
             in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-
-            Pair<Integer,Integer> input;
+            String input3 = "";
+            Pair<Integer, Integer> input;
             // Sending meesages
-            while ((input = server.popTask()) != null ){
+            while ((input = server.popTask()) != null || (input3 = in.readLine()) != null) {
 
-                String input2 = input.getValue0() + " " + input.getValue1();
-                // Sending Masseage
-                String message = getTimestamp() + " Klient [" + clientSocket.getInetAddress() + "]: " + input2;
-                // Getting it on server
-                System.out.println(message);
-                this.sendMessage(1, 1);
+                if (input != null) {
+                    String input2 = input.getValue0() + " " + input.getValue1();
+                    // Sending Masseage
+                    String message = getTimestamp() + " Server to client [" + clientSocket.getInetAddress() + "]: "
+                            + input2;
+                    // Getting it on server
+                    System.out.println(message);
+                    this.sendMessage(input.getValue0(), input.getValue1());
+                }
+                if (input3 != null) {
+                    System.out.println(in.readLine());
+                }
             }
 
         } catch (IOException e) {
