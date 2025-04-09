@@ -6,7 +6,9 @@ import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.net.Socket;
 
-public class ClientHandler implements Runnable {
+import org.javatuples.Pair;
+
+public class ClientHandler implements Runnable{
 
     // Client Socket
     private Socket clientSocket;
@@ -29,11 +31,13 @@ public class ClientHandler implements Runnable {
             out = new PrintWriter(clientSocket.getOutputStream(), true);
             in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
 
-            String input;
+            Pair<Integer,Integer> input;
             // Sending meesages
-            while ((input = in.readLine()) != null) {
+            while ((input = server.popTask()) != null ){
+
+                String input2 = input.getValue0() + " " + input.getValue1();
                 // Sending Masseage
-                String message = getTimestamp() + " Klient [" + clientSocket.getInetAddress() + "]: " + input;
+                String message = getTimestamp() + " Klient [" + clientSocket.getInetAddress() + "]: " + input2;
                 // Getting it on server
                 System.out.println(message);
                 this.sendMessage(1, 1);
