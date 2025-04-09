@@ -6,6 +6,18 @@
   "configurations": [
     {
       "type": "java",
+      "name": "Launch Client",
+      "request": "launch",
+      "mainClass": "app.server.Client"
+    },
+    {
+      "type": "java",
+      "name": "Launch Server",
+      "request": "launch",
+      "mainClass": "app.server.Server"
+    },
+    {
+      "type": "java",
       "name": "GenerateChart",
       "request": "launch",
       "mainClass": "app.GenerateChart",
@@ -31,6 +43,13 @@
       "mainClass": "app.TestCompany",
       "projectName": "platformy-technologiczne",
       "vmArgs": "-Xms8g -Xmx10g"
-    }
+    },
+    {
+      "type": "java",
+      "name": "TestEmployee",
+      "request": "launch",
+      "mainClass": "app.TestEmployee",
+      "projectName": "platformy-technologiczne"
+    },
   ]
 }

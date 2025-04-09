@@ -19,6 +19,7 @@ public class TestEmployee {
     public static void main(String[] args) {
         Scanner scn = new Scanner(System.in);
         String str1 = scn.next();
+        scn.close();
 
         Set<Employee> subordinates;
         Map<Employee, Integer> statistics;
