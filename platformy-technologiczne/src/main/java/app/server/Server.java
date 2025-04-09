@@ -3,10 +3,16 @@ package app.server;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Queue;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+
+import javax.print.DocFlavor.STRING;
+
+import org.javatuples.Pair;
 
 public class Server implements Runnable{
     // Server Port
@@ -19,6 +25,10 @@ public class Server implements Runnable{
     private ExecutorService pool;
     // List of Clients on server
     private static List<ClientHandler> clients = new CopyOnWriteArrayList<>();
+
+    // List of task
+    
+    private Queue<Pair<Integer,Integer>> taskList = new LinkedList<>();;
 
     public Server(){
         done = false;
@@ -77,8 +87,18 @@ public class Server implements Runnable{
         return clients;
     }
 
+    public void addTask(int numberTOGenerate, int taskToAdd){
+        Pair<Integer, Integer> toAdd = new Pair<Integer, Integer>(numberTOGenerate, taskToAdd);
+        taskList.add(toAdd);
+    }
+
+    public Pair<Integer,Integer> popTask(){
+        return taskList.poll();
+    }
+
     public static void main(String[] args) {
         Server server = new Server();
+        server.addTask(100, 1);
 
         // CTRLC + C exiting from program
         Runtime.getRuntime().addShutdownHook(new Thread(server::shutDown));
