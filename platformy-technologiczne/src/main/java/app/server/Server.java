@@ -35,13 +35,13 @@ public class Server implements Runnable{
     }
 
     @Override
-    public void run(){
+    public void run() {
         try {
             // Creating Server socket
             server = new ServerSocket(PORT);
             // Thread pool
             pool = Executors.newCachedThreadPool();
-            
+
             log("Serwer nasłuchuje na porcie " + PORT);
 
             while (!done) {
@@ -50,34 +50,33 @@ public class Server implements Runnable{
                 log("Nowe połączenie: " + clientSocket.getInetAddress());
 
                 ClientHandler handler = new ClientHandler(clientSocket, this);
-                // Adding handler 
+                // Adding handler
                 clients.add(handler);
 
                 // Using handler in new thread
                 pool.execute(handler);
+
             }
 
-        }catch (IOException e) {
-            
+        } catch (IOException e) {
+
             e.printStackTrace();
 
         }
     }
 
     // Shout Down serwer
-    public void shutDown(){
-        try{
+    public void shutDown() {
+        try {
             done = true;
-            if (!server.isClosed()){
+            if (!server.isClosed()) {
                 server.close();
             }
-        }catch(IOException e){
+        } catch (IOException e) {
             e.printStackTrace();
         }
-        
-    }
 
-    
+    }
 
     private void log(String msg) {
         System.out.println("[" + java.time.LocalTime.now().withNano(0) + "] " + msg);

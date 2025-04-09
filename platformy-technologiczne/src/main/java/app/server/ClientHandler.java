@@ -18,16 +18,15 @@ public class ClientHandler implements Runnable{
     // References to the server
     private Server server;
 
-
     public ClientHandler(Socket socket, Server server) {
         this.clientSocket = socket;
         this.server = server;
     }
-    
-    @Override
-    public void run(){
 
-        try{
+    @Override
+    public void run() {
+
+        try {
             // Creating Input and Output
             out = new PrintWriter(clientSocket.getOutputStream(), true);
             in = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
@@ -41,11 +40,10 @@ public class ClientHandler implements Runnable{
                 String message = getTimestamp() + " Klient [" + clientSocket.getInetAddress() + "]: " + input2;
                 // Getting it on server
                 System.out.println(message);
-                // Sending to all users
-                broadcast(message);
+                this.sendMessage(1, 1);
             }
 
-        }catch( IOException e){
+        } catch (IOException e) {
 
             e.printStackTrace();
 
@@ -53,22 +51,23 @@ public class ClientHandler implements Runnable{
 
     }
 
-    public void sendMessage(String meesage){
-        out.println(meesage);
+    public void sendMessage(Integer ident, Integer arg) {
+        out.println(ident.toString() + " " + arg.toString());
     }
 
     private String getTimestamp() {
         return "[" + java.time.LocalTime.now().withNano(0) + "]";
     }
 
-
     // Function sending meesage to all clients
-    private void broadcast(String message) {
-        for (ClientHandler client : server.getClients()) {
-            if (client != this) {
-                client.sendMessage(message);
-            }
-        }
-    }
-    
+    /*
+     * private void broadcast(String message) {
+     * for (ClientHandler client : server.getClients()) {
+     * if (client != this) {
+     * client.sendMessage(message);
+     * }
+     * }
+     * }
+     */
+
 }
