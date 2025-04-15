@@ -6,6 +6,12 @@
   "configurations": [
     {
       "type": "java",
+      "name": "Launch TestDepartment",
+      "request": "launch",
+      "mainClass": "app.TestDepartment"
+    },
+    {
+      "type": "java",
       "name": "Launch Client",
       "request": "launch",
       "mainClass": "app.server.Client"
