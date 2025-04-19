@@ -33,4 +33,9 @@ public class Department {
     public void addEmployee(Employee e){
         employees.add(e);
     }
+
+    public void removeEmployee(Long employeeId)
+    {
+        employees.removeIf(e -> e.getId().equals(employeeId));
+    }
 }
