@@ -6,6 +6,13 @@
   "configurations": [
     {
       "type": "java",
+      "name": "TestDatabase",
+      "request": "launch",
+      "mainClass": "app.TestDatabase",
+      "projectName": "platformy-technologiczne"
+    },
+    {
+      "type": "java",
       "name": "Launch TestDepartment",
       "request": "launch",
       "mainClass": "app.TestDepartment"
@@ -56,6 +63,6 @@
       "request": "launch",
       "mainClass": "app.TestEmployee",
       "projectName": "platformy-technologiczne"
-    },
+    }
   ]
 }
