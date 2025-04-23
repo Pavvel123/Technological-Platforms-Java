@@ -1,5 +1,7 @@
 package app;
 
+import java.util.Scanner;
+
 import app.database.Database;
 import app.entity.Department;
 import app.entity.Employee;
@@ -15,7 +17,7 @@ public class TestDatabase {
         Employee employee4 = new Employee("Krzysztof", "Nowak", 2, 3500, "Junior HR");
         Employee employee5 = new Employee("Michał", "Kowalski", 4, 4500, "Senior Developer");
         Employee employee6 = new Employee("Tomasz", "Zieliński", 1, 3000, "Junior Developer");
-        Employee employee7 = new Employee("Krzysztof", "Nowak", 2, 3500, "Junior HR");
+
 
         Database db = new Database("employeePU");
         db.addDepartment(departmentHR);
@@ -26,16 +28,59 @@ public class TestDatabase {
         db.addEmployee(employee4, departmentHR.getId());
         db.addEmployee(employee5, departmentIT.getId());
         db.addEmployee(employee6, departmentIT.getId());
-        db.addEmployee(employee7, departmentHR.getId());
 
-        System.out.println("\nAll Departments:");
-        db.getDepartments().forEach(d -> {
-            System.out.println("Department: " + d.getName());
-            d.getEmployees().forEach(e -> {
-                System.out.println(
-                        "- Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition());
-            });
-        });
+        
+
+        boolean end = false;
+        Scanner input = new Scanner(System.in);
+        while(!end){
+            String command = input.nextLine();
+            switch (command){
+                case "Add employee":
+                    System.out.println("Set name: ");
+                    String name = input.nextLine();
+                    System.out.println("Set surname: ");
+                    String surname = input.nextLine();
+                    System.out.println("Set position: ");
+                    String position = input.nextLine();
+                    System.out.println("Set internship: ");
+                    int intership = input.nextInt();
+                    System.out.println("Set salary: ");
+                    int salary = input.nextInt();
+                    System.out.println("employee added");
+                    db.addEmployee(new Employee(name, surname, intership, salary, position),departmentIT.getId());
+                    break;
+                case "Print all employees":
+                    System.out.println("\nAll Departments:");
+                    db.getDepartments().forEach(d -> {
+                        System.out.println("Department: " + d.getName());
+                        d.getEmployees().forEach(e -> {
+                            System.out.println(
+                                    "- Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition() + ", ID: " + e.getId());
+                        });
+                    });
+                    break;
+                case "Print N employees":
+                    System.out.print("Set N\n");
+                    int limit = input.nextInt();
+                    db.getEmployees(limit).forEach(e -> {
+                        System.out.println(
+                                    "- Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition());
+                    });
+                    break;
+                case "Delete employee by id":
+                    System.out.print("Select employee to delete by ID\n");
+                    Long id = input.nextLong();
+                    db.removeEmployee(id);
+                    db.getDepartments().forEach(d -> {
+                        d.removeEmployee(id);
+                    });
+                    break;
+                case "Quit":
+                    end = true;
+                    break;
+            }
+        }
 
         System.out.println("\nEmployees below average pay:");
         db.getEmployeesBelowAveragePay().forEach(e -> {
@@ -47,7 +92,7 @@ public class TestDatabase {
         System.out.println("\nEmployees with highest pay:");
         db.getEmployeesWithHighestPay().forEach(e -> {
             System.out.println("Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition()
-                    + ", Salary: " + e.getSalary());
+                    + ", Salary: " + e.getSalary() + ", Department: " + e.getDepartment().getName());
             ;
         });
 
@@ -67,18 +112,8 @@ public class TestDatabase {
 
         System.out.println("\nEmployees from HR department:");
         db.getEmployeesByDepartmentId(departmentHR.getId()).forEach(e -> {
-            System.out.println("Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition());
+            System.out.println("Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition() + ", Department: " + e.getDepartment().getName());
             ;
-        });
-
-        System.out.println("\nDepartments but without employee1 (Jan Kowalski):");
-        db.removeEmployee(employee1.getId());
-        db.getDepartments().forEach(d -> {
-            System.out.println("Department: " + d.getName());
-            d.getEmployees().forEach(e -> {
-                System.out.println(
-                        "+ Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition());
-            });
         });
 
         System.out.println("\nFour employees but without HR department:");
@@ -92,7 +127,7 @@ public class TestDatabase {
                 System.out.println("null");
             }
         });
-
+        input.close();
         db.close();
     }
 }
