@@ -16,7 +16,7 @@ public class TestDatabase {
         Employee employee5 = new Employee("Michał", "Kowalski", 4, 4500, "Senior Developer");
         Employee employee6 = new Employee("Tomasz", "Zieliński", 1, 3000, "Junior Developer");
         Employee employee7 = new Employee("Krzysztof", "Nowak", 2, 3500, "Junior HR");
-        
+
         Database db = new Database("employeePU");
         db.addDepartment(departmentHR);
         db.addDepartment(departmentIT);
@@ -29,37 +29,66 @@ public class TestDatabase {
         db.addEmployee(employee7, departmentHR.getId());
 
         System.out.println("\nAll Departments:");
-        db.getDepartments().forEach(d ->
-        {
+        db.getDepartments().forEach(d -> {
             System.out.println("Department: " + d.getName());
-            d.getEmployees().forEach(e ->
-            {
-                System.out.println("- Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition());
+            d.getEmployees().forEach(e -> {
+                System.out.println(
+                        "- Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition());
             });
+        });
+
+        System.out.println("\nEmployees below average pay:");
+        db.getEmployeesBelowAveragePay().forEach(e -> {
+            System.out.println("Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition()
+                    + ", Salary: " + e.getSalary());
+            ;
+        });
+
+        System.out.println("\nEmployees with highest pay:");
+        db.getEmployeesWithHighestPay().forEach(e -> {
+            System.out.println("Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition()
+                    + ", Salary: " + e.getSalary());
+            ;
+        });
+
+        System.out.println("\nEmployees with intership higher than 2:");
+        db.getEmployeesWithHigherInternshipThan(2).forEach(e -> {
+            System.out.println("Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition()
+                    + ", Internship: " + e.getInternship());
+            ;
+        });
+
+        System.out.println("\n3 Employees with highest interships:");
+        db.getManyEmployeesWithHighestIntership(3).forEach(e -> {
+            System.out.println("Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition()
+                    + ", Internship: " + e.getInternship());
+            ;
+        });
+
+        System.out.println("\nEmployees from HR department:");
+        db.getEmployeesByDepartmentId(departmentHR.getId()).forEach(e -> {
+            System.out.println("Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition());
+            ;
         });
 
         System.out.println("\nDepartments but without employee1 (Jan Kowalski):");
         db.removeEmployee(employee1.getId());
-        db.getDepartments().forEach(d ->
-        {
+        db.getDepartments().forEach(d -> {
             System.out.println("Department: " + d.getName());
-            d.getEmployees().forEach(e ->
-            {
-                System.out.println("+ Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition());
+            d.getEmployees().forEach(e -> {
+                System.out.println(
+                        "+ Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition());
             });
         });
 
         System.out.println("\nFour employees but without HR department:");
         db.removeDepartment(departmentHR.getId());
-        db.getEmployees(4).forEach(e ->
-        {
-            System.out.print("# Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition() + ", Department: ");
-            try
-            {
+        db.getEmployees(4).forEach(e -> {
+            System.out.print("# Employee: " + e.getName() + " " + e.getSurname() + ", Position: " + e.getPosition()
+                    + ", Department: ");
+            try {
                 System.out.println(e.getDepartment().getName());
-            }
-            catch (NullPointerException ex)
-            {
+            } catch (NullPointerException ex) {
                 System.out.println("null");
             }
         });
