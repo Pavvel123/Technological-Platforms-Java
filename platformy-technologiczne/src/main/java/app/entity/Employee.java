@@ -2,19 +2,43 @@ package app.entity;
 
 import java.util.*;
 
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
+@Entity
 public class Employee implements Comparable<Employee> {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
 
     private String name;
     private String surname;
     private int internship;
     private double salary;
     private String position;
+
+    @OneToMany(mappedBy = "supervisor")
     private Set<Employee> subordinates;
+
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Department department;
+
+    @ManyToOne
+    @JoinColumn(name = "supervisor_id")
+    private Employee supervisor;
 
     public Employee(String name, String surname, int internship, double salary, String position) {
         this.name = name;
@@ -28,12 +52,14 @@ public class Employee implements Comparable<Employee> {
     public void addSubordinate(Employee subordinateToAdd) {
         if (!subordinates.contains(subordinateToAdd) && subordinateToAdd != null && !subordinateToAdd.equals(this)) {
             subordinates.add(subordinateToAdd);
+            subordinateToAdd.setSupervisor(this);
         }
     }
 
     public void removeSubordinate(Employee subordinateToRemove) {
         if (subordinates.contains(subordinateToRemove)) {
             subordinates.remove(subordinateToRemove);
+            subordinateToRemove.setSupervisor(null);
         }
     }
 
