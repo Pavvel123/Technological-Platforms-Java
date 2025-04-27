@@ -1,5 +1,6 @@
 package app.database;
 
+import java.util.HashSet;
 import java.util.List;
 import app.entity.Department;
 import app.entity.Employee;
@@ -39,15 +40,30 @@ public class Database {
     }
 
     public void addEmployee(Employee employee, Long departmentId) {
-        Department department = this.entityManager.find(Department.class, departmentId);
-        if (department != null) {
-            employee.setDepartment(department);
-            department.addEmployee(employee);
-        }
         EntityTransaction transaction = this.entityManager.getTransaction();
-        transaction.begin();
-        this.entityManager.persist(employee);
-        transaction.commit();
+        try {
+            transaction.begin();    
+            
+            Department department = this.entityManager.find(Department.class, departmentId);
+
+            // Departmet not exist
+            if (department == null) {
+                throw new IllegalArgumentException("Department with id " + departmentId + " not found");
+            }
+
+            employee.setDepartment(department);
+            department.getEmployees().add(employee);
+            
+            this.entityManager.persist(employee);
+            this.entityManager.merge(department);
+            
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction.isActive()) {
+                transaction.rollback();
+            }
+            throw e;
+        }
     }
 
     // Getting
@@ -113,29 +129,68 @@ public class Database {
     // Removing
     public void removeDepartment(Long departmentId) {
         EntityTransaction transaction = this.entityManager.getTransaction();
-        transaction.begin();
-        List<Employee> employees = this.getEmployeesByDepartmentId(departmentId);
-        for (Employee employee : employees) {
-            employee.setDepartment(null);
-        }
-        Department department = this.entityManager.find(Department.class, departmentId);
-        if (department != null) {
+        try {
+            transaction.begin();
+
+            Department department = this.entityManager.find(Department.class, departmentId);
+            if (department == null) {
+                throw new IllegalArgumentException("Department with id " + departmentId + " not found");
+            }
+
+            // Deleting all eployee
+            for (Employee employee : department.getEmployees()) {
+                employee.setDepartment(null);
+                this.entityManager.merge(employee);
+            }
+            department.getEmployees().clear();
+
             this.entityManager.remove(department);
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction.isActive()) {
+                transaction.rollback();
+            }
+            throw e;
         }
-        transaction.commit();
     }
 
     public void removeEmployee(Long employeeId) {
         EntityTransaction transaction = this.entityManager.getTransaction();
-        transaction.begin();
-        Department department = this.entityManager.find(Department.class, employeeId);
-        if (department != null) {
-            department.removeEmployee(employeeId);
-        }
-        Employee employee = this.entityManager.find(Employee.class, employeeId);
-        if (employee != null) {
+        try {
+            transaction.begin();
+
+            Employee employee = this.entityManager.find(Employee.class, employeeId);
+            if (employee == null) {
+                throw new IllegalArgumentException("Employee with id " + employeeId + " not found");
+            }
+
+            // Usuń z departamentu
+            Department department = employee.getDepartment();
+            if (department != null) {
+                department.getEmployees().remove(employee);
+                this.entityManager.merge(department);
+            }
+
+            // Usuń z listy podwładnych przełożonego
+            Employee supervisor = employee.getSupervisor();
+            if (supervisor != null) {
+                supervisor.getSubordinates().remove(employee);
+                this.entityManager.merge(supervisor);
+            }
+
+            // Usuń powiązania z podwładnymi
+            for (Employee subordinate : new HashSet<>(employee.getSubordinates())) {
+                subordinate.setSupervisor(null);
+                this.entityManager.merge(subordinate);
+            }
+
             this.entityManager.remove(employee);
+            transaction.commit();
+        } catch (Exception e) {
+            if (transaction.isActive()) {
+                transaction.rollback();
+            }
+            throw new RuntimeException("Failed to remove employee", e);
         }
-        transaction.commit();
     }
 }
