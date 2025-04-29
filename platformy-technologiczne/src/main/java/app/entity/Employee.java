@@ -47,6 +47,16 @@ public class Employee implements Comparable<Employee> {
         this.subordinates = new HashSet<Employee>();
     }
 
+    public Employee(Long id, String name, String surname, int internship, double salary, String position) {
+        this.id = id;
+        this.name = name;
+        this.surname = surname;
+        this.internship = internship;
+        this.salary = salary;
+        this.position = position;
+        this.subordinates = new HashSet<Employee>();
+    }
+
     public void addSubordinate(Employee subordinateToAdd) {
         if (!subordinates.contains(subordinateToAdd) && subordinateToAdd != null && !subordinateToAdd.equals(this)) {
             subordinates.add(subordinateToAdd);

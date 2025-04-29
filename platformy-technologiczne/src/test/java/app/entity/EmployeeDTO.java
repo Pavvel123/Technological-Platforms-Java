@@ -6,6 +6,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class EmployeeDTO {
+    private Long id;
     private String name;
     private String surname;
     private int internship;
@@ -14,7 +15,8 @@ public class EmployeeDTO {
     private Long departmentId; 
     private Long supervisorId; 
 
-    public EmployeeDTO(String name, String surname, int internship, double salary, String position, Long departmentId, Long supervisorId) {
+    public EmployeeDTO(Long id, String name, String surname, int internship, double salary, String position, Long departmentId, Long supervisorId) {
+        this.id = id;
         this.name = name;
         this.surname = surname;
         this.internship = internship;

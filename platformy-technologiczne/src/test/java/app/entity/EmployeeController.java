@@ -13,6 +13,7 @@ public class EmployeeController {
     public String addEmployee(EmployeeDTO dto) {
         try {
             Employee employee = new Employee(
+                dto.getId(),
                 dto.getName(), 
                 dto.getSurname(), 
                 dto.getInternship(), 
